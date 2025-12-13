@@ -151,7 +151,7 @@
   }
   
   /* Smooth transitions for theme changes */
-  .dark *, .ocean *, .silver * {
+  .dark *, .light * {
     transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                 border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                 color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -177,9 +177,7 @@
   border-color: hsl(var(--border)) !important;
 }
 
-.dark [role="dialog"][data-radix-popover-content],
-.ocean [role="dialog"][data-radix-popover-content],
-.silver [role="dialog"][data-radix-popover-content] {
+.dark [role="dialog"][data-radix-popover-content] {
   background-color: hsl(var(--card)) !important;
   color: hsl(var(--card-foreground)) !important;
   border-color: hsl(var(--border)) !important;
@@ -220,44 +218,30 @@
 }
 
 /* Dark mode support for FullCalendar */
-.dark .fc,
-.ocean .fc,
-.silver .fc {
+.dark .fc {
   color: hsl(var(--foreground));
 }
 
-.dark .fc .fc-col-header-cell,
-.ocean .fc .fc-col-header-cell,
-.silver .fc .fc-col-header-cell {
+.dark .fc .fc-col-header-cell {
   background-color: hsl(var(--muted));
   border-color: hsl(var(--border));
 }
 
-.dark .fc .fc-daygrid-day,
-.ocean .fc .fc-daygrid-day,
-.silver .fc .fc-daygrid-day {
+.dark .fc .fc-daygrid-day {
   background-color: hsl(var(--background));
   border-color: hsl(var(--border));
 }
 
-.dark .fc .fc-daygrid-day:hover,
-.ocean .fc .fc-daygrid-day:hover,
-.silver .fc .fc-daygrid-day:hover {
+.dark .fc .fc-daygrid-day:hover {
   background-color: hsl(var(--muted));
 }
 
-.dark .fc .fc-scrollgrid,
-.ocean .fc .fc-scrollgrid,
-.silver .fc .fc-scrollgrid {
+.dark .fc .fc-scrollgrid {
   border-color: hsl(var(--border));
 }
 
 .dark .fc td,
-.dark .fc th,
-.ocean .fc td,
-.ocean .fc th,
-.silver .fc td,
-.silver .fc th {
+.dark .fc th {
   border-color: hsl(var(--border));
 }
 

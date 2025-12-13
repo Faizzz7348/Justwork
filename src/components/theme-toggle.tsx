@@ -1,4 +1,4 @@
-import { Moon, Sun, Waves, Cloud } from "lucide-react"
+import { Moon, Sun } from "lucide-react"
 import { useTheme } from "./theme-provider"
 import { Button } from "./ui/button"
 import {
@@ -14,10 +14,6 @@ export function ThemeToggle() {
   const cycleTheme = () => {
     if (theme === "light") {
       setTheme("dark")
-    } else if (theme === "dark") {
-      setTheme("ocean")
-    } else if (theme === "ocean") {
-      setTheme("silver")
     } else {
       setTheme("light")
     }
@@ -29,10 +25,6 @@ export function ThemeToggle() {
         return <Sun className="h-[1.2rem] w-[1.2rem]" />
       case "dark":
         return <Moon className="h-[1.2rem] w-[1.2rem]" />
-      case "ocean":
-        return <Waves className="h-[1.2rem] w-[1.2rem]" />
-      case "silver":
-        return <Cloud className="h-[1.2rem] w-[1.2rem]" />
       default:
         return <Sun className="h-[1.2rem] w-[1.2rem]" />
     }
@@ -44,10 +36,6 @@ export function ThemeToggle() {
         return "Light Mode"
       case "dark":
         return "Dark Mode"
-      case "ocean":
-        return "Ocean Mode"
-      case "silver":
-        return "Silver Mode"
       default:
         return "Light Mode"
     }

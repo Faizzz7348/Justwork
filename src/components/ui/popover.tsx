@@ -17,8 +17,6 @@ const PopoverContent = React.forwardRef<
         if (el.getAttribute('data-radix-popover-content') !== null) {
           const root = document.documentElement
           const isDark = root.classList.contains('dark')
-          const isOcean = root.classList.contains('ocean')
-          const isSilver = root.classList.contains('silver')
           
           let bgColor = '#ffffff'
           let textColor = '#0f0f0f'
@@ -28,14 +26,6 @@ const PopoverContent = React.forwardRef<
             bgColor = '#1a1a1e'
             textColor = '#e5e5e7'
             borderColor = '#2d2d35'
-          } else if (isOcean) {
-            bgColor = '#0f1419'
-            textColor = '#e0f4ff'
-            borderColor = '#1a3a47'
-          } else if (isSilver) {
-            bgColor = '#14191f'
-            textColor = '#eef0f5'
-            borderColor = '#24313f'
           }
           
           el.style.backgroundColor = bgColor
