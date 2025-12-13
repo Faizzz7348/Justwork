@@ -170,18 +170,7 @@
   }
 }
 
-/* Popover theming for all modes */
-[role="dialog"][data-radix-popover-content] {
-  background-color: hsl(var(--card)) !important;
-  color: hsl(var(--card-foreground)) !important;
-  border-color: hsl(var(--border)) !important;
-}
-
-.dark [role="dialog"][data-radix-popover-content] {
-  background-color: hsl(var(--card)) !important;
-  color: hsl(var(--card-foreground)) !important;
-  border-color: hsl(var(--border)) !important;
-}
+/* Popover theming removed - not in use */
 
 /* FullCalendar custom styles */
 .fc {

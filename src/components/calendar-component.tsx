@@ -19,27 +19,24 @@ const CalendarComponent = React.memo(function CalendarComponent() {
       title: 'Meeting with Team',
       start: new Date().toISOString().split('T')[0] + 'T10:00:00',
       end: new Date().toISOString().split('T')[0] + 'T11:00:00',
-      backgroundColor: theme === 'dark' ? '#2563eb' : '#3b82f6',
-      borderColor: theme === 'dark' ? '#2563eb' : '#3b82f6',
-      textColor: '#ffffff',
+      backgroundColor: '#3b82f6',
+      borderColor: '#3b82f6',
     },
     {
       id: '2',
       title: 'Lunch Break',
       start: new Date().toISOString().split('T')[0] + 'T12:00:00',
       end: new Date().toISOString().split('T')[0] + 'T13:00:00',
-      backgroundColor: theme === 'dark' ? '#059669' : '#10b981',
-      borderColor: theme === 'dark' ? '#059669' : '#10b981',
-      textColor: '#ffffff',
+      backgroundColor: '#10b981',
+      borderColor: '#10b981',
     },
     {
       id: '3',
       title: 'Project Review',
       start: new Date().toISOString().split('T')[0] + 'T14:00:00',
       end: new Date().toISOString().split('T')[0] + 'T15:30:00',
-      backgroundColor: theme === 'dark' ? '#7c3aed' : '#8b5cf6',
-      borderColor: theme === 'dark' ? '#7c3aed' : '#8b5cf6',
-      textColor: '#ffffff',
+      backgroundColor: '#8b5cf6',
+      borderColor: '#8b5cf6',
     },
   ])
 
@@ -56,9 +53,8 @@ const CalendarComponent = React.memo(function CalendarComponent() {
         start: selectInfo.startStr,
         end: selectInfo.endStr,
         allDay: selectInfo.allDay,
-        backgroundColor: theme === 'dark' ? '#f59e0b' : '#f59e0b',
-        borderColor: theme === 'dark' ? '#f59e0b' : '#f59e0b',
-        textColor: '#ffffff',
+        backgroundColor: '#f59e0b',
+        borderColor: '#f59e0b',
       }
       setEvents(prev => [...prev, newEvent])
     }
@@ -272,15 +268,14 @@ const CalendarComponent = React.memo(function CalendarComponent() {
         transform: scale(1.1);
       }
 
-      .calendar-wrapper .fc-daygrid-day {
-        transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      .calendar-wrapper .fc .fc-daygrid-day {
+        transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
         position: relative;
       }
 
-      .calendar-wrapper .fc-daygrid-day.fc-day-today {
+      .calendar-wrapper .fc . fc-daygrid-day.fc-day-today {
         background-color: ${isDark ? 'hsl(var(--accent) / 0.35)' : 'hsl(var(--accent))'} !important;
         box-shadow: inset 0 0 0 2px hsl(var(--primary) / 0.4);
-        transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
       }
 
       .calendar-wrapper .fc-event {
@@ -289,43 +284,14 @@ const CalendarComponent = React.memo(function CalendarComponent() {
         font-size: 10px;
         font-weight: 500;
         cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        opacity: 0.95;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
       }
 
       .calendar-wrapper .fc-event:hover {
-        transform: scale(1.08) translateY(-3px);
-        opacity: 1;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        transform: scale(1.1) translateY(-4px);
+        filter: brightness(1.25) saturate(1.15);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
         z-index: 10;
-      }
-
-      .calendar-wrapper .fc-event.fc-event-start,
-      .calendar-wrapper .fc-event.fc-event-end {
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-      }
-
-      .calendar-wrapper .fc-event-title {
-        transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-      }
-
-      .dark .calendar-wrapper .fc-event {
-        filter: brightness(0.9);
-        background-color: hsl(var(--primary)) !important;
-      }
-
-      .dark .calendar-wrapper .fc-event:hover {
-        filter: brightness(1.1);
-      }
-
-      .calendar-wrapper .fc-event {
-        background-color: hsl(var(--primary)) !important;
-        border-color: hsl(var(--primary)) !important;
-        color: hsl(var(--primary-foreground)) !important;
-      }
-
-      .calendar-wrapper .fc-event-title {
-        color: hsl(var(--primary-foreground)) !important;
       }
 
       .calendar-wrapper .fc .fc-toolbar-title {
