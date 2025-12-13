@@ -96,6 +96,37 @@
     --sidebar-border: 195 25% 16%;
     --sidebar-ring: 188 95% 50%;
   }
+
+  .silver {
+    --background: 210 15% 8%;
+    --foreground: 210 10% 93%;
+    --card: 210 12% 12%;
+    --card-foreground: 210 10% 93%;
+    --popover: 210 12% 12%;
+    --popover-foreground: 210 10% 93%;
+    --primary: 210 50% 60%;
+    --primary-foreground: 210 15% 8%;
+    --secondary: 210 15% 20%;
+    --secondary-foreground: 210 10% 93%;
+    --muted: 210 14% 18%;
+    --muted-foreground: 210 12% 75%;
+    --accent: 210 45% 40%;
+    --accent-foreground: 210 10% 93%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 15% 22%;
+    --input: 210 15% 25%;
+    --ring: 210 50% 60%;
+    
+    --sidebar-background: 210 14% 10%;
+    --sidebar-foreground: 210 10% 90%;
+    --sidebar-primary: 210 50% 60%;
+    --sidebar-primary-foreground: 210 15% 8%;
+    --sidebar-accent: 210 14% 18%;
+    --sidebar-accent-foreground: 210 10% 93%;
+    --sidebar-border: 210 15% 20%;
+    --sidebar-ring: 210 50% 60%;
+  }
   * {
     @apply border-border;
   }
@@ -120,7 +151,7 @@
   }
   
   /* Smooth transitions for theme changes */
-  .dark *, .ocean * {
+  .dark *, .ocean *, .silver * {
     transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                 border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                 color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -137,6 +168,21 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Popover theming for all modes */
+[role="dialog"][data-radix-popover-content] {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.dark [role="dialog"][data-radix-popover-content],
+.ocean [role="dialog"][data-radix-popover-content],
+.silver [role="dialog"][data-radix-popover-content] {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+  border-color: hsl(var(--border)) !important;
 }
 
 /* FullCalendar custom styles */
@@ -175,36 +221,43 @@
 
 /* Dark mode support for FullCalendar */
 .dark .fc,
-.ocean .fc {
+.ocean .fc,
+.silver .fc {
   color: hsl(var(--foreground));
 }
 
 .dark .fc .fc-col-header-cell,
-.ocean .fc .fc-col-header-cell {
+.ocean .fc .fc-col-header-cell,
+.silver .fc .fc-col-header-cell {
   background-color: hsl(var(--muted));
   border-color: hsl(var(--border));
 }
 
 .dark .fc .fc-daygrid-day,
-.ocean .fc .fc-daygrid-day {
+.ocean .fc .fc-daygrid-day,
+.silver .fc .fc-daygrid-day {
   background-color: hsl(var(--background));
   border-color: hsl(var(--border));
 }
 
 .dark .fc .fc-daygrid-day:hover,
-.ocean .fc .fc-daygrid-day:hover {
+.ocean .fc .fc-daygrid-day:hover,
+.silver .fc .fc-daygrid-day:hover {
   background-color: hsl(var(--muted));
 }
 
 .dark .fc .fc-scrollgrid,
-.ocean .fc .fc-scrollgrid {
+.ocean .fc .fc-scrollgrid,
+.silver .fc .fc-scrollgrid {
   border-color: hsl(var(--border));
 }
 
 .dark .fc td,
 .dark .fc th,
 .ocean .fc td,
-.ocean .fc th {
+.ocean .fc th,
+.silver .fc td,
+.silver .fc th {
   border-color: hsl(var(--border));
 }
 

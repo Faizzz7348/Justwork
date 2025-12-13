@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, ChangeEvent } from 'react'
-import { Pencil, Trash2, Plus, X, Mail, Phone, MapPin, Building, Save } from 'lucide-react'
+import { Pencil, Trash2, Plus, X, Mail, Phone, MapPin, Building, Save, Power, Info, Search, User as UserIcon } from 'lucide-react'
 
 interface Contact {
   id: string
@@ -10,9 +10,14 @@ interface Contact {
   phone: string
   company: string
   address: string
+  isActive: boolean
 }
 
-export default function Contact() {
+interface ContactProps {
+  editMode: boolean
+}
+
+export default function Contact({ editMode }: ContactProps) {
   const [contacts, setContacts] = useState<Contact[]>([
     {
       id: '1',
@@ -20,7 +25,8 @@ export default function Contact() {
       email: 'faiz@example.com',
       phone: '+60 12-345 6789',
       company: 'Tech Solutions',
-      address: 'Kuala Lumpur, Malaysia'
+      address: 'Kuala Lumpur, Malaysia',
+      isActive: true
     },
     {
       id: '2',
@@ -28,19 +34,47 @@ export default function Contact() {
       email: 'sarah@example.com',
       phone: '+60 12-987 6543',
       company: 'Digital Agency',
-      address: 'Penang, Malaysia'
+      address: 'Penang, Malaysia',
+      isActive: true
+    },
+    {
+      id: '3',
+      name: 'Rajesh Kumar',
+      email: 'rajesh.k@yahoo.com',
+      phone: '+60 13-456 7890',
+      company: 'Creative Studios',
+      address: 'Subang Jaya, Malaysia',
+      isActive: false
     }
   ])
 
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingContact, setEditingContact] = useState<Contact | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
   const [formData, setFormData] = useState<Omit<Contact, 'id'>>({
     name: '',
     email: '',
     phone: '',
     company: '',
-    address: ''
+    address: '',
+    isActive: true
   })
+
+  const filteredContacts = contacts.filter(contact =>
+    contact.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    contact.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    contact.phone.includes(searchQuery) ||
+    contact.company.toLowerCase().includes(searchQuery.toLowerCase())
+  )
+
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2)
+  }
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -68,7 +102,8 @@ export default function Contact() {
       email: contact.email,
       phone: contact.phone,
       company: contact.company,
-      address: contact.address
+      address: contact.address,
+      isActive: contact.isActive
     })
     setIsFormOpen(true)
   }
@@ -101,26 +136,178 @@ export default function Contact() {
       email: '',
       phone: '',
       company: '',
-      address: ''
+      address: '',
+      isActive: true
     })
     setEditingContact(null)
     setIsFormOpen(false)
   }
 
+  const handleTogglePower = (id: string) => {
+    setContacts(contacts.map(c => 
+      c.id === id ? { ...c, isActive: !c.isActive } : c
+    ))
+  }
+
   return (
     <div className="flex flex-1 flex-col gap-4 p-6 transition-all duration-300 page-content">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h1 className="text-3xl font-bold">Contact Management</h1>
-          <p className="text-muted-foreground mt-1">Manage your contacts</p>
+      {/* Header with Search and Add Button */}
+      <div className="flex items-center gap-4">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Search contacts by name, email, phone or company..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 rounded-md bg-background border border-input focus:outline-none focus:ring-2 focus:ring-primary"
+          />
         </div>
         <button
           onClick={() => setIsFormOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
+          className="flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
         >
           <Plus className="h-4 w-4" />
           Add Contact
         </button>
+      </div>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-lg bg-card border border-border p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Total Contacts</p>
+              <h3 className="text-3xl font-bold mt-2">{contacts.length}</h3>
+            </div>
+            <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
+              <UserIcon className="h-6 w-6 text-primary" />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-card border border-border p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Active Contacts</p>
+              <h3 className="text-3xl font-bold mt-2">{contacts.filter(c => c.isActive).length}</h3>
+            </div>
+            <div className="h-12 w-12 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+              <Power className="h-6 w-6 text-green-600 dark:text-green-400" />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-card border border-border p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Found</p>
+              <h3 className="text-3xl font-bold mt-2">{filteredContacts.length}</h3>
+            </div>
+            <div className="h-12 w-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+              <Search className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Contact List */}
+      <div className="rounded-xl border bg-card overflow-hidden">
+        <div className="p-6 border-b">
+          <h2 className="text-xl font-semibold">Contact List</h2>
+        </div>
+        
+        {filteredContacts.length === 0 ? (
+          <div className="p-12 text-center">
+            <p className="text-muted-foreground text-lg">
+              {contacts.length === 0 ? 'No contacts yet. Add your first contact!' : 'No contacts found. Try a different search.'}
+            </p>
+          </div>
+        ) : (
+          <div className="divide-y divide-border">
+            {filteredContacts.map((contact) => (
+              <div
+                key={contact.id}
+                className="p-6 hover:bg-muted/50 transition-colors flex items-center gap-4"
+              >
+                {/* Avatar */}
+                <div className="h-12 w-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 text-white flex items-center justify-center font-semibold flex-shrink-0">
+                  {getInitials(contact.name)}
+                </div>
+
+                {/* Contact Info */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-lg">{contact.name}</h3>
+                  {contact.company && (
+                    <p className="text-sm text-muted-foreground flex items-center gap-1 mt-0.5">
+                      <Building className="h-3 w-3" />
+                      {contact.company}
+                    </p>
+                  )}
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground mt-2">
+                    <div className="flex items-center gap-1">
+                      <Mail className="h-3 w-3" />
+                      <span className="truncate">{contact.email}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Phone className="h-3 w-3" />
+                      <span>{contact.phone}</span>
+                    </div>
+                    {contact.address && (
+                      <div className="flex items-center gap-1">
+                        <MapPin className="h-3 w-3" />
+                        <span className="truncate">{contact.address}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <button
+                    onClick={() => handleTogglePower(contact.id)}
+                    className={`p-2 rounded-md transition-colors group ${
+                      contact.isActive 
+                        ? 'hover:bg-green-100 dark:hover:bg-green-900/30' 
+                        : 'hover:bg-red-100 dark:hover:bg-red-900/30'
+                    }`}
+                    title={contact.isActive ? 'Disable contact' : 'Enable contact'}
+                  >
+                    <Power className={`h-4 w-4 ${
+                      contact.isActive 
+                        ? 'text-green-600 dark:text-green-400' 
+                        : 'text-red-600 dark:text-red-400'
+                    }`} />
+                  </button>
+                  {editMode && (
+                    <button
+                      onClick={() => handleEditContact(contact)}
+                      className="p-2 hover:bg-muted rounded-md transition-colors group"
+                      title="Edit contact"
+                    >
+                      <Pencil className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                    </button>
+                  )}
+                  <div className="relative group/info">
+                    <Info className="h-4 w-4 text-muted-foreground cursor-help" />
+                    <div className="absolute bottom-full right-0 transform mb-2 hidden group-hover/info:block z-10">
+                      <div className="bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-md py-2 px-3 whitespace-nowrap">
+                        Status: {contact.isActive ? 'Active' : 'Inactive'}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleDeleteContact(contact.id)}
+                    className="p-2 hover:bg-muted rounded-md transition-colors group"
+                    title="Delete contact"
+                  >
+                    <Trash2 className="h-4 w-4 text-muted-foreground group-hover:text-destructive" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Contact Form Modal */}
@@ -225,69 +412,6 @@ export default function Contact() {
           </div>
         </div>
       )}
-
-      {/* Contacts Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {contacts.length === 0 ? (
-          <div className="col-span-full text-center py-12">
-            <p className="text-muted-foreground text-lg">No contacts yet. Add your first contact!</p>
-          </div>
-        ) : (
-          contacts.map((contact) => (
-            <div
-              key={contact.id}
-              className="rounded-xl bg-muted/50 p-6 transition-all duration-300 hover:bg-muted/70 hover:shadow-lg border border-transparent hover:border-primary/20"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold mb-1">{contact.name}</h3>
-                  {contact.company && (
-                    <p className="text-sm text-muted-foreground flex items-center gap-1">
-                      <Building className="h-3 w-3" />
-                      {contact.company}
-                    </p>
-                  )}
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => handleEditContact(contact)}
-                    className="p-2 hover:bg-background rounded-md transition-colors group"
-                    title="Edit contact"
-                  >
-                    <Pencil className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                  </button>
-                  <button
-                    onClick={() => handleDeleteContact(contact.id)}
-                    className="p-2 hover:bg-background rounded-md transition-colors group"
-                    title="Delete contact"
-                  >
-                    <Trash2 className="h-4 w-4 text-muted-foreground group-hover:text-destructive" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Mail className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">{contact.email}</span>
-                </div>
-                {contact.phone && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Phone className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-muted-foreground">{contact.phone}</span>
-                  </div>
-                )}
-                {contact.address && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <MapPin className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-muted-foreground">{contact.address}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))
-        )}
-      </div>
     </div>
   )
 }

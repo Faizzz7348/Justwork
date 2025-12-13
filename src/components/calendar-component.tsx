@@ -5,7 +5,7 @@ import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import interactionPlugin from '@fullcalendar/interaction'
-import type { EventClickArg, DateSelectArg, EventInput } from '@fullcalendar/core'
+import type { EventClickArg, DateSelectArg, EventInput, EventContentArg } from '@fullcalendar/core'
 import { useTheme } from '@/components/theme-provider'
 
 const CalendarComponent = React.memo(function CalendarComponent() {
@@ -65,6 +65,24 @@ const CalendarComponent = React.memo(function CalendarComponent() {
       setEvents(prev => prev.filter(event => event.id !== clickInfo.event.id))
     }
   }, [])
+
+  const handleEventContent = useCallback((arg: EventContentArg) => {
+    const dayStart = arg.event.start?.toISOString().split('T')[0]
+    const dayEvents = events.filter(e => {
+      const eventDate = typeof e.start === 'string' ? e.start.split('T')[0] : e.start?.toISOString().split('T')[0]
+      return eventDate === dayStart
+    })
+
+    if (dayEvents.length > 1) {
+      return {
+        html: `<div style="font-size: 10px; font-weight: 500; padding: 2px 4px; text-align: center;">${dayEvents.length}+ events</div>`
+      }
+    }
+
+    return {
+      html: `<div style="font-size: 10px; font-weight: 500; padding: 2px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center;">${arg.event.title}</div>`
+    }
+  }, [events])
 
   const plugins = useMemo(() => [dayGridPlugin, timeGridPlugin, interactionPlugin], [])
   
@@ -172,12 +190,12 @@ const CalendarComponent = React.memo(function CalendarComponent() {
     style.textContent = `
       .calendar-wrapper .fc {
         --fc-border-color: hsl(var(--border));
-        --fc-button-bg-color: #001f3f;
-        --fc-button-border-color: #001f3f;
-        --fc-button-hover-bg-color: #003366;
-        --fc-button-hover-border-color: #003366;
-        --fc-button-active-bg-color: #002952;
-        --fc-button-active-border-color: #002952;
+        --fc-button-bg-color: hsl(var(--primary));
+        --fc-button-border-color: hsl(var(--primary));
+        --fc-button-hover-bg-color: hsl(var(--primary) / 0.85);
+        --fc-button-hover-border-color: hsl(var(--primary) / 0.85);
+        --fc-button-active-bg-color: hsl(var(--primary) / 0.7);
+        --fc-button-active-border-color: hsl(var(--primary) / 0.7);
         --fc-today-bg-color: hsl(var(--accent));
         width: 100% !important;
         height: 100% !important;
@@ -216,7 +234,7 @@ const CalendarComponent = React.memo(function CalendarComponent() {
         padding: 0.5rem 1rem;
         border-radius: 0.375rem;
         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        color: ${isDark ? '#E5E4E2' : 'hsl(var(--primary-foreground))'} !important;
+        color: hsl(var(--primary-foreground)) !important;
       }
 
       .calendar-wrapper .fc .fc-button:hover {
@@ -329,6 +347,7 @@ const CalendarComponent = React.memo(function CalendarComponent() {
         events={events}
         select={handleDateSelect}
         eventClick={handleEventClick}
+        eventContent={handleEventContent}
         height="auto"
         contentHeight={isMobile ? 400 : 600}
         aspectRatio={isMobile ? 1.2 : 1.8}

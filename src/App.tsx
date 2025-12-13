@@ -9,9 +9,11 @@ import { SidebarProvider, SidebarInset, SidebarTrigger } from './components/ui/s
 import { Separator } from './components/ui/separator';
 import { ThemeProvider } from './components/theme-provider';
 import { ThemeToggle } from './components/theme-toggle';
+import { Pencil, X } from 'lucide-react';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('dashboard');
+  const [editMode, setEditMode] = useState(false);
 
   const renderView = () => {
     switch (currentView) {
@@ -24,9 +26,9 @@ export default function App() {
           </div>
         );
       case 'contact':
-        return <Contact />;
+        return <Contact editMode={editMode} />;
       case 'route':
-        return <Route />;
+        return <Route editMode={editMode} />;
       case 'members':
         return (
           <div className="p-6">
@@ -64,7 +66,33 @@ export default function App() {
             <SidebarTrigger className="-ml-1 transition-transform duration-300 hover:scale-110" />
             <Separator orientation="vertical" className="mr-2 h-4" />
             <h1 className="text-lg font-semibold capitalize">{currentView}</h1>
-            <div className="ml-auto">
+            <div className="ml-auto flex items-center gap-3">
+              {(currentView === 'route' || currentView === 'contact') && (
+                <>
+                  {editMode && (
+                    <button
+                      onClick={() => setEditMode(false)}
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-destructive text-destructive-foreground font-medium text-sm hover:opacity-90 transition-all duration-300 animate-in fade-in slide-in-from-right-2"
+                    >
+                      <X className="h-4 w-4" />
+                      Cancel
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setEditMode(!editMode)}
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-md font-medium text-sm transition-all duration-300 ${
+                      editMode
+                        ? 'bg-blue-600 text-white hover:opacity-90'
+                        : 'bg-secondary text-secondary-foreground hover:opacity-90'
+                    }`}
+                  >
+                    <Pencil className={`h-4 w-4 transition-transform duration-300 ${editMode ? 'rotate-180 scale-110' : 'rotate-0'}`} />
+                    <span className="inline-block transition-all duration-300">
+                      {editMode ? 'Edit ON' : 'Edit'}
+                    </span>
+                  </button>
+                </>
+              )}
               <ThemeToggle />
             </div>
           </header>

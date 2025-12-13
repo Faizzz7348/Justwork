@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react"
 
-type Theme = "light" | "dark" | "ocean"
+type Theme = "light" | "dark" | "ocean" | "silver"
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -33,7 +33,7 @@ export function ThemeProvider({
   useEffect(() => {
     const root = window.document.documentElement
 
-    root.classList.remove("light", "dark", "ocean")
+    root.classList.remove("light", "dark", "ocean", "silver")
     root.classList.add(theme)
   }, [theme])
 
